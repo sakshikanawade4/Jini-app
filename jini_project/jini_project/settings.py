@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'assistant',
 ]
 
 MIDDLEWARE = [
@@ -51,13 +52,19 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'jini_project.urls'
 
+# Static files
+STATIC_URL = '/static/'
+STATICFILES_DIRS = []  # Add if needed
+
+# Templates
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
         'DIRS': [],
-        'APP_DIRS': True,
+        'APP_DIRS': True, 
         'OPTIONS': {
             'context_processors': [
+                'django.template.context_processors.debug',
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
